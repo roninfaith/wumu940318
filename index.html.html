@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大连未来青年文化社区整合方案</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        
+        .ppt-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            scroll-behavior: smooth;
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100%;
+            min-height: 100vh;
+            padding: 40px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            z-index: 10;
+        }
+        
+        .slide-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            line-height: 1.2;
+            position: relative;
+            color: #38bdf8;
+        }
+        
+        .slide-subtitle {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 40px;
+            color: #cbd5e1;
+            max-width: 800px;
+        }
+        
+        .slide-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 1rem;
+            color: #64748b;
+        }
+        
+        /* 封面页样式 */
+        .cover-slide {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .cover-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+            100% { text-shadow: 0 0 20px rgba(56, 189, 248, 0.8), 0 0 30px rgba(129, 140, 248, 0.6); }
+        }
+        
+        .cover-subtitle {
+            font-size: 1.8rem;
+            color: #cbd5e1;
+            margin-bottom: 50px;
+            max-width: 800px;
+        }
+        
+        .company-info {
+            position: absolute;
+            bottom: 40px;
+            width: 100%;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+        
+        /* 内容页样式 */
+        .content-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid #38bdf8;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #38bdf8;
+        }
+        
+        .card-content {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+        
+        /* 表格样式 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .data-table th {
+            background-color: #1e293b;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #38bdf8;
+            border-bottom: 2px solid #334155;
+        }
+        
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid #334155;
+            color: #cbd5e1;
+        }
+        
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* 动画元素 */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 图表容器 */
+        .chart-container {
+            height: 300px;
+            width: 100%;
+            position: relative;
+            margin: 30px 0;
+            display: flex;
+            align-items: flex-end;
+        }
+        
+        .chart-bar {
+            flex: 1;
+            margin: 0 10px;
+            background: linear-gradient(to top, #38bdf8, #818cf8);
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transform-origin: bottom;
+            animation: growBar 1.5s ease-out forwards;
+        }
+        
+        @keyframes growBar {
+            from { transform: scaleY(0); }
+            to { transform: scaleY(1); }
+        }
+        
+        .chart-label {
+            position: absolute;
+            bottom: -30px;
+            width: 100%;
+            text-align: center;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+        
+        .chart-value {
+            position: absolute;
+            top: -30px;
+            width: 100%;
+            text-align: center;
+            color: #38bdf8;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        /* 导航指示器 */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #475569;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot.active {
+            background-color: #38bdf8;
+            transform: scale(1.3);
+        }
+        
+        /* 分割线样式 */
+        .section-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+            margin: 40px 0;
+        }
+        
+        /* 布局辅助类 */
+        .flex-row {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .flex-col {
+            flex: 1;
+        }
+        
+        /* 特殊页面样式 */
+        .risk-table {
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .risk-item {
+            padding: 15px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .risk-item:last-child {
+            border-bottom: none;
+        }
+        
+        .space-layout {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .core-area {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+        }
+        
+        .wing {
+            width: 180px;
+            height: 120px;
+            background: rgba(56, 189, 248, 0.2);
+            border: 2px solid #38bdf8;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            color: #cbd5e1;
+            font-weight: 600;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .wing-east {
+            top: 50%;
+            right: -200px;
+            transform: translateY(-50%);
+        }
+        
+        .wing-west {
+            top: 50%;
+            left: -200px;
+            transform: translateY(-50%);
+        }
+        
+        .wing-south {
+            bottom: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .wing-connector {
+            position: absolute;
+            background-color: #38bdf8;
+        }
+        
+        .wing-connector.east {
+            width: 200px;
+            height: 2px;
+            top: 50%;
+            right: -200px;
+            transform: translateY(-50%);
+        }
+        
+        .wing-connector.west {
+            width: 200px;
+            height: 2px;
+            top: 50%;
+            left: -200px;
+            transform: translateY(-50%);
+        }
+        
+        .wing-connector.south {
+            width: 2px;
+            height: 150px;
+            bottom: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 1024px) {
+            .slide {
+                padding: 30px 40px;
+            }
+            
+            .slide-title {
+                font-size: 2.5rem;
+            }
+            
+            .cover-title {
+                font-size: 3.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px 30px;
+            }
+            
+            .slide-title {
+                font-size: 2rem;
+            }
+            
+            .cover-title {
+                font-size: 2.8rem;
+            }
+            
+            .flex-row {
+                flex-direction: column;
+            }
+            
+            .space-layout {
+                transform: scale(0.8);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ppt-container" id="pptContainer">
+        
+        <!-- 第1页：封面 -->
+        <div class="slide cover-slide">
+            <div class="slide-content">
+                <h1 class="cover-title">大连未来青年文化社区</h1>
+                <h2 class="cover-subtitle">二次元+数字文博+创业孵化三位一体生态整合方案</h2>
+                <div class="section-divider"></div>
+                <h3>文旅专家建议报告</h3>
+            </div>
+            <div class="company-info">
+                <p>制作：广州乐程文化策划有限公司</p>
+                <p>时间：2025年12月</p>
+            </div>
+            <div class="slide-number">1 / 20</div>
+        </div>
+        
+        <!-- 第2页：目录 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">报告目录</h2>
+                <div class="content-card animate-on-scroll">
+                    <div class="card-content">
+                        <ol style="padding-left: 20px; font-size: 1.3rem; line-height: 2.2;">
+                            <li>为什么选择整合方案？</li>
+                            <li>整合方案核心框架：一核三翼</li>
+                            <li>核心运营策略：内容循环生态</li>
+                            <li>实施路径：三步走战略</li>
+                            <li>投资与收益预测</li>
+                            <li>风险控制与应对</li>
+                            <li>给业主的最终建议</li>
+                            <li>长期愿景与总结</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">2 / 20</div>
+        </div>
+        
+        <!-- 第3页：方案整合必要性 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">为什么选择整合方案？</h2>
+                <div class="slide-subtitle">单一方向存在明显短板，三者结合形成强大协同效应</div>
+                
+                <div class="content-card animate-on-scroll">
+                    <div class="card-title">核心理念</div>
+                    <div class="card-content">
+                        <p><strong>"以二次元为入口，以数字科技为引擎，以创业孵化为增长极"</strong></p>
+                        <p>打造大连独一无二的"未来青年文化社区"，形成内容生态闭环</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">3 / 20</div>
+        </div>
+        
+        <!-- 第4页：单一方案风险评估 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">单一方案风险评估</h2>
+                
+                <table class="data-table animate-on-scroll">
+                    <thead>
+                        <tr>
+                            <th>方案</th>
+                            <th>优势</th>
+                            <th>风险</th>
+                            <th>适合度</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>二次元主题商业体</strong></td>
+                            <td>承接现有基础，变现路径清晰</td>
+                            <td>同质化竞争，生命周期有限</td>
+                            <td>中高</td>
+                        </tr>
+                        <tr>
+                            <td><strong>活动驱动共创空间</strong></td>
+                            <td>创新性强，用户粘性高</td>
+                            <td>收入不稳定，管理复杂度高</td>
+                            <td>中</td>
+                        </tr>
+                        <tr>
+                            <td><strong>数字博物馆</strong></td>
+                            <td>政策支持度高，社会价值大</td>
+                            <td>投资大，回本周期长，与原有基因偏差大</td>
+                            <td>中低</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="content-card animate-on-scroll" style="margin-top: 30px;">
+                    <div class="card-title">结论</div>
+                    <div class="card-content">
+                        <p>任何单一方案都存在明显缺陷，整合方案可以取长补短，实现1+1+1>3的协同效应。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">4 / 20</div>
+        </div>
+        
+        <!-- 第5页：整合的协同价值 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">整合的协同价值</h2>
+                
+                <div class="flex-row">
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">流量互补</div>
+                            <div class="card-content">
+                                <p>• 数字博物馆：吸引家庭、学校、政务客流</p>
+                                <p>• 二次元：吸引年轻人、爱好者</p>
+                                <p>• 创业孵化：吸引创作者、投资者</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">内容共生</div>
+                            <div class="card-content">
+                                <p>• 数字文物为二次元提供素材</p>
+                                <p>• 二次元活动为展览增加趣味</p>
+                                <p>• 创业团队产出新内容</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-row">
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">成本分摊</div>
+                            <div class="card-content">
+                                <p>• 空间、技术设施共享</p>
+                                <p>• 营销资源整合</p>
+                                <p>• 人员配置优化</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">风险对冲</div>
+                            <div class="card-content">
+                                <p>• 收入来源多元化</p>
+                                <p>• 不过度依赖单一市场</p>
+                                <p>• 抗经济周期能力强</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">5 / 20</div>
+        </div>
+        
+        <!-- 第6页：核心框架 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">整合方案核心框架</h2>
+                <div class="slide-subtitle">"一核三翼"空间布局设计</div>
+                
+                <div class="content-card animate-on-scroll">
+                    <div class="card-title">核心定位：大连未来青年文化社区</div>
+                    <div class="card-content">
+                        <p><strong>Slogan:</strong> 在这里，遇见历史的未来，创造未来的历史</p>
+                        <p><strong>目标客群:</strong> 15-25岁二次元爱好者、25-35岁年轻家庭及创业者、全年龄段学校政务团体</p>
+                    </div>
+                </div>
+                
+                <div class="space-layout animate-on-scroll">
+                    <div class="wing-connector west"></div>
+                    <div class="wing-connector east"></div>
+                    <div class="wing-connector south"></div>
+                    
+                    <div class="core-area">中央数字剧场<br>(30%面积)</div>
+                    
+                    <div class="wing wing-west">西翼<br>数字文博长廊<br>(30%面积)</div>
+                    
+                    <div class="wing wing-east">东翼<br>二次元主题街区<br>(30%面积)</div>
+                    
+                    <div class="wing wing-south">南翼<br>青年创客工坊<br>(10%面积)</div>
+                </div>
+            </div>
+            <div class="slide-number">6 / 20</div>
+        </div>
+        
+        <!-- 第7页：空间布局详情 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">"一核三翼"空间布局详情</h2>
+                
+                <div class="flex-row">
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">东翼：二次元主题街区</div>
+                            <div class="card-content">
+                                <p>• 零售升级：IP主题店、潮玩集合</p>
+                                <p>• 餐饮融合：主题餐厅、联名饮品</p>
+                                <p>• 体验强化：COS摄影、手作工坊</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">西翼：数字文博长廊</div>
+                            <div class="card-content">
+                                <p>• 常设展：大连历史数字沙盘</p>
+                                <p>• 特展区：全球文物数字展</p>
+                                <p>• 研学区：学校课程实践基地</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-row">
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">南翼：青年创客工坊</div>
+                            <div class="card-content">
+                                <p>• 创业孵化空间</p>
+                                <p>• 共享设备库</p>
+                                <p>• 路演与交流区</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">核心：中央数字剧场</div>
+                            <div class="card-content">
+                                <p>• 大型演出与发布会</p>
+                                <p>• 电竞赛事举办</p>
+                                <p>• 沉浸式体验空间</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">7 / 20</div>
+        </div>
+        
+        <!-- 第8页：时间动线设计 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">时间动线设计</h2>
+                
+                <div class="content-card animate-on-scroll">
+                    <div class="card-content">
+                        <div style="display: flex; align-items: center; margin-bottom: 25px;">
+                            <div style="width: 20px; height: 20px; background-color: #38bdf8; border-radius: 50%; margin-right: 15px;"></div>
+                            <div>
+                                <h3 style="color: #38bdf8; margin-bottom: 5px;">工作日白天</h3>
+                                <p>以西翼数字文博为主，接待学校研学、政务参观</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; margin-bottom: 25px;">
+                            <div style="width: 20px; height: 20px; background-color: #818cf8; border-radius: 50%; margin-right: 15px;"></div>
+                            <div>
+                                <h3 style="color: #818cf8; margin-bottom: 5px;">工作日晚上/周末</h3>
+                                <p>以东翼二次元街区为主，举办社群活动、主题聚会</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; margin-bottom: 25px;">
+                            <div style="width: 20px; height: 20px; background-color: #c084fc; border-radius: 50%; margin-right: 15px;"></div>
+                            <div>
+                                <h3 style="color: #c084fc; margin-bottom: 5px;">特定时段</h3>
+                                <p>核心剧场举办大型演出、发布会、赛事活动</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <div style="width: 20px; height: 20px; background-color: #10b981; border-radius: 50%; margin-right: 15px;"></div>
+                            <div>
+                                <h3 style="color: #10b981; margin-bottom: 5px;">全天候</h3>
+                                <p>创客工坊开放，创业者可随时使用共享设施</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card animate-on-scroll" style="margin-top: 30px;">
+                    <div class="card-title">设计理念</div>
+                    <div class="card-content">
+                        <p>通过时段管理实现不同客群分流，最大化空间使用效率，避免不同文化属性客群冲突。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">8 / 20</div>
+        </div>
+        
+        <!-- 第9页：内容循环生态 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">核心运营策略</h2>
+                <div class="slide-subtitle">内容循环生态构建</div>
+                
+                <div class="content-card animate-on-scroll">
+                    <div class="card-title">内容生产循环</div>
+                    <div class="card-content">
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="display: inline-block; background: rgba(56, 189, 248, 0.1); padding: 30px; border-radius: 15px; border: 2px solid #38bdf8;">
+                                <p style="color: #38bdf8; font-weight: 700; font-size: 1.3rem;">数字文博内容</p>
+                                <div style="margin: 15px 0; color: #94a3b8;">↓ 提供历史IP、素材灵感</div>
+                                <p style="color: #818cf8; font-weight: 700; font-size: 1.3rem;">二次元创作</p>
+                                <div style="margin: 15px 0; color: #94a3b8;">↓ 创业团队转化为产品/活动</div>
+                                <p style="color: #c084fc; font-weight: 700; font-size: 1.3rem;">创业孵化</p>
+                                <div style="margin: 15px 0; color: #94a3b8;">↓ 在二次元街区测试、销售、展示</div>
+                                <p style="color: #10b981; font-weight: 700; font-size: 1.3rem;">成功案例反馈</p>
+                                <div style="margin: 15px 0; color: #94a3b8;">↓ 形成"现代诠释"反哺数字文博</div>
+                                <p style="color: #38bdf8; font-weight: 700; font-size: 1.3rem;">新的数字文博内容产生</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">9 / 20</div>
+        </div>
+        
+        <!-- 第10页：季度主题示例 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">季度主题整合示例</h2>
+                <div class="slide-subtitle">以"大唐风潮"季度为例</div>
+                
+                <div class="flex-row">
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">数字文博翼</div>
+                            <div class="card-content">
+                                <p>• 故宫唐代文物数字特展</p>
+                                <p>• 展示唐代服饰、器物数字还原</p>
+                                <p>• 交互式唐代文化体验</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">二次元翼</div>
+                            <div class="card-content">
+                                <p>• "国风COS大赛"</p>
+                                <p>• "唐代动漫角色设计工坊"</p>
+                                <p>• 国风主题市集</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-row">
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">创业孵化</div>
+                            <div class="card-content">
+                                <p>• 开发唐代纹样文创产品</p>
+                                <p>• 国风游戏demo制作</p>
+                                <p>• 数字艺术品创作</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">联动活动</div>
+                            <div class="card-content">
+                                <p>• 中央剧场：数字沉浸式《霓裳羽衣曲》演出</p>
+                                <p>• 餐饮联动："唐果子"主题甜品、唐代酒饮复刻</p>
+                                <p>• 跨界合作：汉服品牌联名活动</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">10 / 20</div>
+        </div>
+        
+        <!-- 第11页：会员体系 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">会员体系整合</h2>
+                
+                <div class="flex-row">
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title" style="color: #38bdf8;">基础会员</div>
+                            <div class="card-content">
+                                <p style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px;">99元/年</p>
+                                <p>• 可进入所有区域</p>
+                                <p>• 基础活动参与资格</p>
+                                <p>• 消费折扣9折</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title" style="color: #818cf8;">创作者会员</div>
+                            <div class="card-content">
+                                <p style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px;">299元/年</p>
+                                <p>• 共享设备使用权限</p>
+                                <p>• 创业辅导与资源对接</p>
+                                <p>• 作品展示优先权</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-row">
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title" style="color: #c084fc;">家庭/学校会员</div>
+                            <div class="card-content">
+                                <p style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px;">499元/年（家庭）</p>
+                                <p>• 含研学课程包</p>
+                                <p>• 学校集体协议优惠</p>
+                                <p>• 专属活动时段</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title" style="color: #10b981;">企业合作伙伴</div>
+                            <div class="card-content">
+                                <p style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px;">定制化</p>
+                                <p>• 品牌露出与冠名</p>
+                                <p>• 员工福利套餐</p>
+                                <p>• 联合活动举办</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">11 / 20</div>
+        </div>
+        
+        <!-- 第12页：三步走战略 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">实施路径：三步走战略</h2>
+                
+                <div class="content-card animate-on-scroll">
+                    <div class="card-title" style="color: #38bdf8;">阶段一：基础改造与试点（6个月）</div>
+                    <div class="card-content">
+                        <p>• 空间改造：完成核心剧场和东翼二次元街区升级</p>
+                        <p>• 内容试点：与1-2家本地博物馆合作，推出小型数字文物展</p>
+                        <p>• 团队招募：首批5个创业团队，侧重文物数字化、二次元创作</p>
+                        <p>• 收入重点：原有租金调整+门票+活动收入</p>
+                    </div>
+                </div>
+                
+                <div class="content-card animate-on-scroll">
+                    <div class="card-title" style="color: #818cf8;">阶段二：全面整合与扩张（12个月）</div>
+                    <div class="card-content">
+                        <p>• 空间扩展：完成西翼数字文博长廊建设</p>
+                        <p>• 合作深化：与故宫等顶级机构签约，与教育局签订研学基地协议</p>
+                        <p>• 活动举办：首届"大连青年文化节"</p>
+                        <p>• 收入多元化：政府购买服务、企业赞助、IP授权启动</p>
+                    </div>
+                </div>
+                
+                <div class="content-card animate-on-scroll">
+                    <div class="card-title" style="color: #c084fc;">阶段三：生态成熟与输出（18个月后）</div>
+                    <div class="card-content">
+                        <p>• 品牌输出：将模式复制到其他城市或线上平台</p>
+                        <p>• 技术输出：数字文博解决方案对外服务</p>
+                        <p>• IP输出：孵化出的原创IP商业化运营</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">12 / 20</div>
+        </div>
+        
+        <!-- 第13页：投资预测 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">投资与收益预测</h2>
+                <div class="slide-subtitle">整合投资（优于单一高投资方案）</div>
+                
+                <table class="data-table animate-on-scroll">
+                    <thead>
+                        <tr>
+                            <th>项目</th>
+                            <th>费用（万元）</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>空间改造（分阶段）</strong></td>
+                            <td>800-1000</td>
+                            <td>先投东翼和核心区，后投西翼</td>
+                        </tr>
+                        <tr>
+                            <td><strong>数字设备</strong></td>
+                            <td>400-500</td>
+                            <td>聚焦核心剧场和关键展项</td>
+                        </tr>
+                        <tr>
+                            <td><strong>内容开发与合作</strong></td>
+                            <td>300-400</td>
+                            <td>分阶段支付版权和制作费</td>
+                        </tr>
+                        <tr>
+                            <td><strong>运营启动资金</strong></td>
+                            <td>200</td>
+                            <td>前6个月运营成本</td>
+                        </tr>
+                        <tr style="background-color: rgba(56, 189, 248, 0.1);">
+                            <td><strong>总计</strong></td>
+                            <td><strong>1700-2100</strong></td>
+                            <td>低于数字博物馆单方案，高于二次元单方案</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="content-card animate-on-scroll" style="margin-top: 30px;">
+                    <div class="card-title">关键财务优势</div>
+                    <div class="card-content">
+                        <p>• 现金流更健康：二次元部分提供稳定现金，支撑长周期数字文博投入</p>
+                        <p>• 补贴可能性：数字文博部分可申请文化、教育类补贴</p>
+                        <p>• 资产增值：积累的数字IP和创业项目具长期价值</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">13 / 20</div>
+        </div>
+        
+        <!-- 第14页：收入预测 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">收入预测（三年）</h2>
+                
+                <div class="chart-container animate-on-scroll">
+                    <div class="chart-bar" style="animation-delay: 0.2s;">
+                        <div class="chart-value">800-1000万</div>
+                        <div class="chart-label">第1年</div>
+                    </div>
+                    <div class="chart-bar" style="animation-delay: 0.4s; height: 85%;">
+                        <div class="chart-value">1500-1800万</div>
+                        <div class="chart-label">第2年</div>
+                    </div>
+                    <div class="chart-bar" style="animation-delay: 0.6s; height: 95%;">
+                        <div class="chart-value">2500-3000万</div>
+                        <div class="chart-label">第3年</div>
+                    </div>
+                </div>
+                
+                <div class="flex-row" style="margin-top: 40px;">
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">第1年构成</div>
+                            <div class="card-content">
+                                <p>• 二次元消费：60%</p>
+                                <p>• 门票收入：20%</p>
+                                <p>• 其他收入：20%</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">第2年构成</div>
+                            <div class="card-content">
+                                <p>• 二次元消费：40%</p>
+                                <p>• 数字文博：30%</p>
+                                <p>• 创业分成：10%</p>
+                                <p>• 其他收入：20%</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">第3年构成</div>
+                            <div class="card-content">
+                                <p>• 三块业务均衡</p>
+                                <p>• IP授权和外部服务占比提升</p>
+                                <p>• 生态协同效应显现</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">14 / 20</div>
+        </div>
+        
+        <!-- 第15页：风险控制 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">风险控制与应对</h2>
+                
+                <div class="risk-table animate-on-scroll">
+                    <div class="risk-item">
+                        <div>
+                            <h3 style="color: #38bdf8;">定位模糊风险</h3>
+                            <p>不同客群需求冲突，导致体验混乱</p>
+                        </div>
+                        <div>
+                            <p style="color: #10b981; font-weight: 600;">应对：清晰分区和时段管理</p>
+                        </div>
+                    </div>
+                    
+                    <div class="risk-item">
+                        <div>
+                            <h3 style="color: #38bdf8;">管理复杂风险</h3>
+                            <p>三个不同业态运营难度大</p>
+                        </div>
+                        <div>
+                            <p style="color: #10b981; font-weight: 600;">应对：设立三个子团队，总运营长协调</p>
+                        </div>
+                    </div>
+                    
+                    <div class="risk-item">
+                        <div>
+                            <h3 style="color: #38bdf8;">文化冲突风险</h3>
+                            <p>二次元娱乐性与文博严肃性冲突</p>
+                        </div>
+                        <div>
+                            <p style="color: #10b981; font-weight: 600;">应对：统一在"青年文化"和"创新表达"调性下</p>
+                        </div>
+                    </div>
+                    
+                    <div class="risk-item">
+                        <div>
+                            <h3 style="color: #38bdf8;">投资压力风险</h3>
+                            <p>初期投资大，资金压力集中</p>
+                        </div>
+                        <div>
+                            <p style="color: #10b981; font-weight: 600;">应对：分阶段投入，以第一阶段收入支撑后续</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card animate-on-scroll" style="margin-top: 30px;">
+                    <div class="card-title">风险对冲机制</div>
+                    <div class="card-content">
+                        <p>• 收入来源多元化，不过度依赖单一市场</p>
+                        <p>• 政策支持方向明确，可申请相关补贴</p>
+                        <p>• 现金流设计合理，避免资金链断裂</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">15 / 20</div>
+        </div>
+        
+        <!-- 第16页：给业主的最终建议 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">给业主的最终建议</h2>
+                
+                <div class="content-card animate-on-scroll" style="background: rgba(56, 189, 248, 0.1); border-left: 5px solid #f59e0b;">
+                    <div class="card-title" style="color: #f59e0b;">核心建议</div>
+                    <div class="card-content">
+                        <p style="font-size: 1.5rem; font-weight: 700; margin-bottom: 20px;">不要选择单一方案，而应打造一个"青年文化生态系统"</p>
+                        <p>未来商业空间不再是"租柜台的房东"，而是"内容生态的运营者"</p>
+                    </div>
+                </div>
+                
+                <div class="flex-row" style="margin-top: 30px;">
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">为什么这是最优解？</div>
+                            <div class="card-content">
+                                <p>• 符合项目基因：已有二次元基础不应抛弃</p>
+                                <p>• 顺应政策风向：数字文博、创业创新获政府支持</p>
+                                <p>• 市场覆盖最广：全年龄段覆盖</p>
+                                <p>• 抗周期能力强：文化消费和教育投入相对稳定</p>
+                                <p>• 资产价值最大化：空间成为内容生产基地和数字资产库</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">16 / 20</div>
+        </div>
+        
+        <!-- 第17页：第一步行动计划 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">第一步行动计划</h2>
+                
+                <div class="content-card animate-on-scroll">
+                    <div class="card-title">立即启动的四个关键行动</div>
+                    <div class="card-content">
+                        <div style="display: flex; align-items: flex-start; margin-bottom: 20px;">
+                            <div style="background-color: #38bdf8; color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0;">1</div>
+                            <div>
+                                <h3 style="color: #38bdf8; margin-bottom: 5px;">成立专项小组</h3>
+                                <p>包含运营、内容、技术人才，启动项目筹备</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: flex-start; margin-bottom: 20px;">
+                            <div style="background-color: #818cf8; color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0;">2</div>
+                            <div>
+                                <h3 style="color: #818cf8; margin-bottom: 5px;">与现有商户沟通</h3>
+                                <p>邀请升级为"主题合作伙伴"，给予分成优惠换改造支持</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: flex-start; margin-bottom: 20px;">
+                            <div style="background-color: #c084fc; color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0;">3</div>
+                            <div>
+                                <h3 style="color: #c084fc; margin-bottom: 5px;">启动核心剧场设计</h3>
+                                <p>这是串联三翼的关键，需要优先启动</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: flex-start;">
+                            <div style="background-color: #10b981; color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0;">4</div>
+                            <div>
+                                <h3 style="color: #10b981; margin-bottom: 5px;">接触本地博物馆和高校</h3>
+                                <p>建立初步合作意向，为数字文博内容做准备</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">17 / 20</div>
+        </div>
+        
+        <!-- 第18页：长期愿景 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">长期愿景</h2>
+                
+                <div class="flex-row">
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title" style="color: #38bdf8;">短期（1年）</div>
+                            <div class="card-content">
+                                <p style="font-size: 1.3rem; font-weight: 700; margin-bottom: 15px;">成为大连年轻人周末首选地</p>
+                                <p>• 完成基础改造和业态整合</p>
+                                <p>• 建立稳定客流和收入模式</p>
+                                <p>• 形成本地青年文化社群</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title" style="color: #818cf8;">中期（3年）</div>
+                            <div class="card-content">
+                                <p style="font-size: 1.3rem; font-weight: 700; margin-bottom: 15px;">成为东北青年文化标志性项目</p>
+                                <p>• 完成品牌建设和IP孵化</p>
+                                <p>• 实现稳定盈利和资产增值</p>
+                                <p>• 形成区域影响力</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card animate-on-scroll" style="margin-top: 30px;">
+                    <div class="card-title" style="color: #c084fc;">长期（5年）</div>
+                    <div class="card-content">
+                        <p style="font-size: 1.5rem; font-weight: 700; margin-bottom: 15px;">形成可输出的"文化空间运营模式"和自有IP矩阵</p>
+                        <p>• 模式复制到其他城市或线上平台</p>
+                        <p>• 数字文博解决方案对外服务</p>
+                        <p>• 孵化出的原创IP商业化运营</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">18 / 20</div>
+        </div>
+        
+        <!-- 第19页：总结 -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">核心总结</h2>
+                
+                <div class="content-card animate-on-scroll" style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1)); border-left: 5px solid #f59e0b;">
+                    <div class="card-content">
+                        <p style="font-size: 1.8rem; font-weight: 700; margin-bottom: 30px; line-height: 1.4;">利用地下空间的独特氛围，打造一个与现实世界稍显抽离的"文化异托邦"</p>
+                        <p style="font-size: 1.4rem; line-height: 1.6;">在这里，历史与未来对话，创意与商业共舞。整合方案虽然初期复杂度高，但正是这份复杂度，构成了项目的护城河。</p>
+                    </div>
+                </div>
+                
+                <div class="flex-row" style="margin-top: 40px;">
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">战略价值</div>
+                            <div class="card-content">
+                                <p>• 构建青年文化生态，而非单一业态</p>
+                                <p>• 形成自生长的内容生产循环</p>
+                                <p>• 打造数字资产积累平台</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-col">
+                        <div class="content-card animate-on-scroll">
+                            <div class="card-title">竞争优势</div>
+                            <div class="card-content">
+                                <p>• 三位一体模式难以复制</p>
+                                <p>• 政策支持获得先发优势</p>
+                                <p>• 地下空间特质增强体验</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">19 / 20</div>
+        </div>
+        
+        <!-- 第20页：结束页 -->
+        <div class="slide cover-slide">
+            <div class="slide-content">
+                <h1 class="cover-title">感谢聆听</h1>
+                <h2 class="cover-subtitle">期待与您共同打造大连未来青年文化新地标</h2>
+                <div class="section-divider"></div>
+                <h3>文旅专家建议报告 · 整合升级方案</h3>
+                <div style="margin-top: 50px;">
+                    <p style="font-size: 1.3rem; color: #94a3b8;">制作：广州乐程文化策划有限公司</p>
+                    <p style="font-size: 1.3rem; color: #94a3b8;">时间：2025年12月</p>
+                    <p style="font-size: 1.3rem; color: #94a3b8;">联系方式：请咨询项目负责人</p>
+                </div>
+            </div>
+            <div class="slide-number">20 / 20</div>
+        </div>
+        
+        <!-- 导航点 -->
+        <div class="nav-dots" id="navDots">
+            <!-- 动态生成导航点 -->
+        </div>
+    </div>
+    
+    <script>
+        // 动画滚动触发
+        document.addEventListener('DOMContentLoaded', function() {
+            // 生成导航点
+            const slides = document.querySelectorAll('.slide');
+            const navDots = document.getElementById('navDots');
+            
+            slides.forEach((slide, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('nav-dot');
+                if(index === 0) dot.classList.add('active');
+                
+                dot.addEventListener('click', () => {
+                    slide.scrollIntoView({ behavior: 'smooth' });
+                });
+                
+                navDots.appendChild(dot);
+            });
+            
+            // 观察器用于动画和导航点激活
+            const observerOptions = {
+                threshold: 0.5
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        // 添加动画类
+                        const animatables = entry.target.querySelectorAll('.animate-on-scroll');
+                        animatables.forEach(el => {
+                            el.classList.add('visible');
+                        });
+                        
+                        // 更新导航点
+                        const index = Array.from(slides).indexOf(entry.target);
+                        document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                            dot.classList.toggle('active', i === index);
+                        });
+                    }
+                });
+            }, observerOptions);
+            
+            // 观察每个slide
+            slides.forEach(slide => {
+                observer.observe(slide);
+            });
+            
+            // 页面加载时触发一次动画
+            setTimeout(() => {
+                const firstSlideAnimations = slides[0].querySelectorAll('.animate-on-scroll');
+                firstSlideAnimations.forEach(el => {
+                    el.classList.add('visible');
+                });
+            }, 500);
+            
+            // 添加键盘导航
+            document.addEventListener('keydown', (e) => {
+                const currentSlideIndex = Array.from(slides).findIndex(slide => {
+                    const rect = slide.getBoundingClientRect();
+                    return rect.top >= 0 && rect.top < window.innerHeight / 2;
+                });
+                
+                if(e.key === 'ArrowDown' || e.key === 'PageDown') {
+                    e.preventDefault();
+                    const nextSlide = slides[Math.min(currentSlideIndex + 1, slides.length - 1)];
+                    nextSlide.scrollIntoView({ behavior: 'smooth' });
+                } else if(e.key === 'ArrowUp' || e.key === 'PageUp') {
+                    e.preventDefault();
+                    const prevSlide = slides[Math.max(currentSlideIndex - 1, 0)];
+                    prevSlide.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            
+            // 添加滚轮导航
+            let scrollTimeout;
+            document.getElementById('pptContainer').addEventListener('wheel', (e) => {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    const currentSlideIndex = Array.from(slides).findIndex(slide => {
+                        const rect = slide.getBoundingClientRect();
+                        return rect.top >= 0 && rect.top < window.innerHeight / 2;
+                    });
+                    
+                    if(e.deltaY > 0 && currentSlideIndex < slides.length - 1) {
+                        slides[currentSlideIndex + 1].scrollIntoView({ behavior: 'smooth' });
+                    } else if(e.deltaY < 0 && currentSlideIndex > 0) {
+                        slides[currentSlideIndex - 1].scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 100);
+            }, { passive: true });
+        });
+    </script>
+</body>
+</html>
